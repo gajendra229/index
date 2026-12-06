@@ -4225,6 +4225,23 @@ function renderBhopalPage() {
       const hash = window.location.hash.replace('#', '') || 'home';
       navigate(hash);
     });
+
+/**
+ * KEYBOARD SHORTCUT: PRESS CTRL + SHIFT + A TO OPEN CMS DASHBOARD DIRECTLY
+ */
+window.addEventListener('keydown', function(event) {
+  // Check for Ctrl + Shift + A (or Command + Shift + A on Mac)
+  if ((event.ctrlKey || event.metaKey) && event.shiftKey && (event.key === 'A' || event.key === 'a')) {
+    event.preventDefault();
+    if (typeof openAdminModal === 'function') {
+      openAdminModal();
+    } else {
+      const modal = document.getElementById('adminModal');
+      if (modal) modal.classList.remove('hidden');
+    }
+  }
+});
+	  
   </script>
 </body>
 </html>
