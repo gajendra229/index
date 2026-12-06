@@ -2898,10 +2898,6 @@ function closeLyricsModal() {
 </h1>
 	
 	
-	{
-  const container = document.getElementById('primaryContentArea');
-  let filtered = [...posts];
-
   if (activeFilter) {
     if (activeFilter.type === 'category') {
       filtered = filtered.filter(p => p.category.toLowerCase().includes(activeFilter.value.toLowerCase()));
