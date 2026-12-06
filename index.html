@@ -564,8 +564,13 @@ const INITIAL_ARCHIVE = [];
     let currentLightboxIndex = 0;
 
  function initDatabase() {
-   // Automatically loads all posts from posts.js
-  posts = (typeof USER_POSTS !== 'undefined') ? [...USER_POSTS] : [];
+  // Uses a clean storage key so all old sample posts disappear immediately
+  const storedPosts = localStorage.getItem('tumbin_user_posts');
+  if (storedPosts) {
+    try { posts = JSON.parse(storedPosts); } catch(e) { posts = []; }
+  } else {
+    posts = [];
+    localStorage.setItem('tumbin_user_posts', JSON.stringify(posts));
   }
 
   // Load photos
