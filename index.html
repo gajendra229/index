@@ -4241,6 +4241,15 @@ window.addEventListener('keydown', function(event) {
     }
   }
 });
+
+	  // Open dashboard anytime by visiting your website with ?admin at the end:
+// Example: https://www.tumbin.net/?admin
+if (window.location.search.includes('admin') || window.location.hash.includes('admin')) {
+  setTimeout(() => {
+    if (typeof openAdminModal === 'function') openAdminModal();
+  }, 300);
+}
+	  
 	  
   </script>
 </body>
