@@ -3995,17 +3995,7 @@ function renderBhopalPage() {
         `).join('');
       }
 
-      const recentContainer = document.getElementById('sidebarRecentPosts');
-      if (recentContainer) {
-        recentContainer.innerHTML = posts.slice(0, 4).map(p => `
-          <div class="border-b border-stone-100 pb-2">
-            <a href="#post" onclick="${p.id === 'post-6' ? "navigate('sai')" : "navigate('post', '" + p.id + "')"}; return false;" class="font-bold text-xs text-stone-800 hover:text-classicRed line-clamp-2">
-              ${p.title}
-            </a>
-            <span class="text-[10px] text-stone-400">${formatDisplayDate(p.date)}</span>
-          </div>
-        `).join('');
-      }
+     
 
       const tagSet = new Set();
       posts.forEach(p => p.tags.forEach(t => tagSet.add(t)));
