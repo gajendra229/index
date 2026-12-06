@@ -97,33 +97,6 @@
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-red-800 selection:text-white">
 
-  <!-- TOP UTILITY & ADMIN BAR -->
-  <aside aria-label="Administrative controls and notifications" class="bg-stone-900 text-stone-300 text-xs py-1.5 px-4 border-b border-stone-800 ui-font">
-    <div class="max-w-6xl mx-auto flex flex-wrap justify-between items-center gap-2">
-      <div class="flex items-center space-x-3">
-        <span class="inline-flex items-center gap-1.5 font-medium text-amber-400">
-          <i class="fa-solid fa-feather-pointed"></i> Personal Notebook &amp; Tech Space
-        </span>
-        <span class="hidden md:inline text-stone-600">|</span>
-        <span class="hidden md:inline text-stone-400">Author: <strong class="text-stone-200">Gajendra Lowanshi</strong> </span>
-      </div>
-      <div class="flex items-center space-x-3">
-        <button onclick="toggleAdminStatus()" id="adminToggleBtn" class="hover:text-amber-400 font-semibold flex items-center gap-1.5">
-          <i class="fa-solid fa-shield-halved text-emerald-400" id="adminIcon"></i>
-          <span id="adminStatusText">Admin: Enabled</span>
-        </button>
-        <span class="text-stone-600">|</span>
-        <button onclick="openAdminModal()" class="hover:text-amber-400 font-semibold flex items-center gap-1">
-          <i class="fa-solid fa-screwdriver-wrench"></i> <span>Dashboard / CMS</span>
-        </button>
-        <span class="text-stone-600">|</span>
-        <button onclick="exportSiteData()" class="hover:text-stone-100" title="Export Backup JSON">
-          <i class="fa-solid fa-download"></i> Backup
-        </button>
-      </div>
-    </div>
-  </aside>
-
   <!-- HEADER -->
   <header class="site-header text-white pt-8 pb-6 px-4">
     <div class="max-w-6xl mx-auto flex flex-col md:flex-row md:items-center justify-between gap-4">
