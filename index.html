@@ -564,21 +564,19 @@ const INITIAL_ARCHIVE = [];
     let currentLightboxIndex = 0;
 
  function initDatabase() {
-  // Uses a clean storage key so all old sample posts disappear immediately
-  const storedPosts = localStorage.getItem('tumbin_user_posts');
-  if (storedPosts) {
-    try { posts = JSON.parse(storedPosts); } catch(e) { posts = []; }
-  } else {
-    posts = [];
-    localStorage.setItem('tumbin_user_posts', JSON.stringify(posts));
-  }
+  // Automatically loads all posts from posts.js
+  posts = (typeof USER_POSTS !== 'undefined') ? [...USER_POSTS] : [];
 
   // Load photos
   const storedPhotos = localStorage.getItem('tumbin_clean_photos');
   if (storedPhotos) {
-    try { saiPhotos = JSON.parse(storedPhotos); } catch(e) { saiPhotos = [...INITIAL_SAI_PHOTOS]; }
+    try { 
+      saiPhotos = JSON.parse(storedPhotos); 
+    } catch(e) { 
+      saiPhotos = (typeof INITIAL_SAI_PHOTOS !== 'undefined') ? [...INITIAL_SAI_PHOTOS] : []; 
+    }
   } else {
-    saiPhotos = [...INITIAL_SAI_PHOTOS];
+    saiPhotos = (typeof INITIAL_SAI_PHOTOS !== 'undefined') ? [...INITIAL_SAI_PHOTOS] : [];
     localStorage.setItem('tumbin_clean_photos', JSON.stringify(saiPhotos));
   }
 }
