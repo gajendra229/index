@@ -564,11 +564,24 @@ const INITIAL_ARCHIVE = [];
     let isAdmin = true; // Enabled by default for local laptop management
     let currentLightboxIndex = 0;
 
- function initDatabase() {
-  // Automatically loads all posts from posts.js
-  posts = (typeof USER_POSTS !== 'undefined') ? [...USER_POSTS] : [];
+function initDatabase() {
+  // 1. Tries to load from posts.js first
+  if (typeof USER_POSTS !== 'undefined' && Array.isArray(USER_POSTS) && USER_POSTS.length > 0) {
+    posts = [...USER_POSTS];
+  } 
+  // 2. Otherwise checks INITIAL_ARCHIVE or localStorage
+  else if (typeof INITIAL_ARCHIVE !== 'undefined' && INITIAL_ARCHIVE.length > 0) {
+    posts = [...INITIAL_ARCHIVE];
+  } else {
+    try {
+      const saved = localStorage.getItem('tumbin_user_posts');
+      posts = saved ? JSON.parse(saved) : [];
+    } catch(e) {
+      posts = [];
+    }
+  }
 
-  // Load photos
+  // Load photos safely
   const storedPhotos = localStorage.getItem('tumbin_clean_photos');
   if (storedPhotos) {
     try { 
