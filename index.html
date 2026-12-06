@@ -2889,13 +2889,9 @@ function closeLyricsModal() {
     /**
      * BLOG VIEWS & SIDEBAR
      */
-    function renderBlogFeed
-		
-		<h1 class="text-2xl md:text-3xl font-serif font-bold text-stone-900 mb-6 leading-tight">
-  <a href="#post/${post.id}" onclick="navigate('post', '${post.id}')" class="hover:text-classicRed transition-colors">
-    ${post.title}
-  </a>
-</h1>
+    function renderBlogFeed(headline = null) {
+  const container = document.getElementById('primaryContentArea');
+  let filtered = [...posts];
 	
 	
   if (activeFilter) {
