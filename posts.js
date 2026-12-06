@@ -1,6 +1,7 @@
 const USER_POSTS = [
   {
     id: "post-1",
+    slug: "how-i-see-cybersecurity-as-a-family",
     title: "How I See Cybersecurity as a Family 😂",
     category: "Networking & Security",
     author: "Gajendra Lowanshi",
