@@ -5,26 +5,41 @@ const USER_POSTS = [
     category: "Networking & Security",
     author: "Gajendra Lowanshi",
     date: "2026-12-06",
-    content: 'Every family has its own characters. So does every cybersecurity environment!
+    excerpt: "A humorous look at cybersecurity through the characters of a family.",
+    tags: [
+      "Cybersecurity",
+      "Information Security",
+      "CyberHumour",
+      "Network Security",
+      "SOC",
+      "XDR",
+      "Firewall",
+      "CyberAwareness",
+      "SecurityCulture"
+    ],
+    featuredImage: "",
+    content: `
+<p>Every family has its own characters. So does every cybersecurity environment!</p>
 
-👩 Mother – Firewall: Nothing gets in without approval.
-👴 Father – Legacy System: Still running on Windows 98. Doesn't trust updates!
-👵 Grand Mother – XDR: Detects suspicious activity before anyone notices.
-👩 Wife – Security Admin: Has all the passwords and controls everything!
-👧 Kids – Vulnerabilities: Always finding new ways to break things!
-🐕 SOC – Always monitoring, even when everyone else is sleeping.
-🧹 House Help – Disaster Recovery: Comes in when everything is already messed up!
+<ul>
+  <li>👩 <strong>Mother – Firewall:</strong> Nothing gets in without approval.</li>
+  <li>👴 <strong>Father – Legacy System:</strong> Still running on Windows 98. Doesn't trust updates!</li>
+  <li>👵 <strong>Grand Mother – XDR:</strong> Detects suspicious activity before anyone notices.</li>
+  <li>👩 <strong>Wife – Security Admin:</strong> Has all the passwords and controls everything!</li>
+  <li>👧 <strong>Kids – Vulnerabilities:</strong> Always finding new ways to break things!</li>
+  <li>🐕 <strong>SOC:</strong> Always monitoring, even when everyone else is sleeping.</li>
+  <li>🧹 <strong>House Help – Disaster Recovery:</strong> Comes in when everything is already messed up!</li>
+  <li>🙋 <strong>Me – The Cybersecurity Guy:</strong> Responsible for keeping everyone safe, fixing incidents, and explaining why we cannot click on suspicious links!</li>
+</ul>
 
-🙋 And Me – The Cybersecurity Guy: Responsible for keeping everyone safe, fixing incidents and explaining why we cannot click on suspicious links!
+<p><strong>The biggest lesson?</strong></p>
 
-The biggest lesson?
+<p>Cybersecurity is everyone's responsibility. One weak link can put the entire family at risk.</p>
 
-Cybersecurity is everyone's responsibility. One weak link can put the entire family at risk.
-Because at the end of the day…
+<p>Because at the end of the day…<br>
+<strong>Security is not a department. It's a family responsibility!</strong></p>
 
-Security is not a department. It's a family responsibility! 
-  
-#Cybersecurity #InformationSecurity #CyberHumour #NetworkSecurity #SOC #XDR #Firewall #CyberAwareness #SecurityCulture'
-  
+<p>#Cybersecurity #InformationSecurity #CyberHumour #NetworkSecurity #SOC #XDR #Firewall #CyberAwareness #SecurityCulture</p>
+`
   }
 ];
