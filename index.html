@@ -609,11 +609,26 @@ function saveState() {
      * ROUTER
      */
     function navigate(route, param = null) {
-      activeRoute = route;
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      // 1. If someone opens a link like "post/post-1" from LinkedIn, split it properly:
+  if (route && typeof route === 'string' && route.includes('/')) {
+    const parts = route.split('/');
+    route = parts[0];
+    param = parts[1];
+  }
 
-      const bc = document.getElementById('breadcrumbText');
-      bc.innerHTML = `<span>You are here:</span> <a href="#home" onclick="navigate('home'); return false;" class="text-stone-800 font-medium hover:underline">Home</a>`;
+  activeRoute = route;
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+
+  // 2. Cleanly update the browser address bar so you can copy and share it
+  const targetHash = param ? `#${route}/${param}` : (route === 'home' ? '' : `#${route}`);
+  if (window.location.hash !== targetHash) {
+    history.pushState(null, '', targetHash || window.location.pathname);
+  }
+
+  // Update breadcrumbs
+  const bc = document.getElementById('breadcrumbText');
+  if (bc) bc.innerHTML = `<span>You are here:</span> <a href="#home" onclick="navigate('home'); return false;" class="text-stone-800 font-medium hover:underline">Home</a>`;
+
 
       switch(route) {
         case 'home':
@@ -2963,13 +2978,15 @@ function closeLyricsModal() {
   `).join('');
     }
 
-    function renderSingleArticle(id) {
-      if (id === 'post-6') {
-        renderSaiBabaCompletePage();
-        return;
-      }
-      const post = posts.find(p => p.id === id) || posts[0];
-      const container = document.getElementById('primaryContentArea');
+ function renderSingleArticle(id) {
+  if (id === 'post-6') {
+    renderSaiBabaCompletePage();
+    return;
+  }
+  // Finds the post by matching ID safely
+  const post = posts.find(p => String(p.id) === String(id)) || posts[0];
+  const container = document.getElementById('primaryContentArea');
+	 
       container.innerHTML = `
         <article class="bg-white border border-stone-300 shadow-sm rounded-sm p-6 md:p-10 fade-in">
           <h1 class="text-3xl font-serif font-bold text-stone-900 mb-4">${post.title}</h1>
@@ -3996,8 +4013,8 @@ function renderBhopalPage() {
       if (recentContainer) {
         recentContainer.innerHTML = posts.slice(0, 4).map(p => `
           <div class="border-b border-stone-100 pb-2">
-            <!-- UPDATED: Now smoothly updates the browser address bar with the direct shareable link -->
-            <a href="#post/${p.id}" onclick="navigate('post', '${p.id}')" class="font-bold text-xs text-stone-800 hover:text-classicRed line-clamp-2">
+            <!-- Smooth navigation + shareable link -->
+            <a href="#post/${p.id}" onclick="navigate('post', '${p.id}'); return false;" class="font-bold text-xs text-stone-800 hover:text-classicRed line-clamp-2">
               ${p.title}
             </a>
             <span class="text-[10px] text-stone-400 block mt-0.5">${formatDisplayDate(p.date)}</span>
@@ -4221,7 +4238,7 @@ function renderBhopalPage() {
       navigate(initialHash);
     });
 
-    window.addEventListener('hashchange', () => {
+      window.addEventListener('popstate', () => {
       const hash = window.location.hash.replace('#', '') || 'home';
       navigate(hash);
     });
