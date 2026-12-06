@@ -2889,7 +2889,11 @@ function closeLyricsModal() {
     /**
      * BLOG VIEWS & SIDEBAR
      */
-    function renderBlogFeed(headline = null) {
+    function renderBlogFeed(<h1 class="text-2xl md:text-3xl font-serif font-bold text-stone-900 mb-6 leading-tight">
+  <a href="#post/${post.id}" onclick="navigate('post', '${post.id}')" class="hover:text-classicRed transition-colors">
+    ${post.title}
+  </a>
+</h1>) {
   const container = document.getElementById('primaryContentArea');
   let filtered = [...posts];
 
@@ -3978,16 +3982,16 @@ function renderBhopalPage() {
       `;
     }
 
-    function renderSidebarWidgets() {
-      const categoriesMap = {};
-      posts.forEach(p => { categoriesMap[p.category] = (categoriesMap[p.category] || 0) + 1; });
-      const catList = document.getElementById('sidebarCategoryList');
-      if (catList) {
-        catList.innerHTML = Object.keys(categoriesMap).map(cat => `
-          <li class="flex items-center justify-between border-b border-stone-100 pb-1.5">
-            <button onclick="filterByCategory('${cat}')" class="text-stone-700 hover:text-classicRed text-left">${cat}</button>
-            <span class="text-[10px] bg-stone-100 px-1.5 py-0.5 rounded font-mono">${categoriesMap[cat]}</span>
-          </li>
+    const recentContainer = document.getElementById('sidebarRecentPosts');
+      if (recentContainer) {
+        recentContainer.innerHTML = posts.slice(0, 4).map(p => `
+          <div class="border-b border-stone-100 pb-2">
+            <!-- UPDATED: Now smoothly updates the browser address bar with the direct shareable link -->
+            <a href="#post/${p.id}" onclick="navigate('post', '${p.id}')" class="font-bold text-xs text-stone-800 hover:text-classicRed line-clamp-2">
+              ${p.title}
+            </a>
+            <span class="text-[10px] text-stone-400 block mt-0.5">${formatDisplayDate(p.date)}</span>
+          </div>
         `).join('');
       }
 
