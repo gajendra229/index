@@ -5,7 +5,7 @@ const USER_POSTS = [
     category: "Networking & Security",
     author: "Gajendra Lowanshi",
     date: "2026-12-06",
-    content: Every family has its own characters. So does every cybersecurity environment!
+    content: 'Every family has its own characters. So does every cybersecurity environment!
 
 👩 Mother – Firewall: Nothing gets in without approval.
 👴 Father – Legacy System: Still running on Windows 98. Doesn't trust updates!
@@ -24,7 +24,7 @@ Because at the end of the day…
 
 Security is not a department. It's a family responsibility! 
   
-#Cybersecurity #InformationSecurity #CyberHumour #NetworkSecurity #SOC #XDR #Firewall #CyberAwareness #SecurityCulture
+#Cybersecurity #InformationSecurity #CyberHumour #NetworkSecurity #SOC #XDR #Firewall #CyberAwareness #SecurityCulture'
   
   }
 ];
