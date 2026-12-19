@@ -220,7 +220,7 @@ const USER_POSTS = [
     id: "post-3",
     slug: "ab-kisi-ke-laut-aane-ki-umeed-nahi-karta",
     title: "अब मैं किसी के लौट आने की उम्मीद नहीं करता",
-    category: "Personal",
+    category: "Shayari",
     author: "Gajendra Lowanshi",
     date: "2026-12-19",
     excerpt: "इंतज़ार, यादों और धीरे-धीरे खुद को फिर से सँभालने की कहानी।",
