@@ -98,8 +98,10 @@
     .post-excerpt {
       display: -webkit-box;
       -webkit-box-orient: vertical;
-      -webkit-line-clamp: 7;
+      -webkit-line-clamp: 6;
       overflow: hidden;
+      min-height: 6em;
+      line-height: 1.5;
     }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
@@ -3032,8 +3034,6 @@ function closeLyricsModal() {
      * BLOG VIEWS & SIDEBAR
      */
     function getPostExcerpt(post) {
-      if (post.excerpt && post.excerpt.trim()) return post.excerpt.trim();
-
       const plainText = String(post.content || '')
         .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, ' ')
         .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, ' ')
@@ -3042,7 +3042,8 @@ function closeLyricsModal() {
         .replace(/\s+/g, ' ')
         .trim();
 
-      return plainText;
+      if (plainText) return plainText;
+      return post.excerpt && post.excerpt.trim() ? post.excerpt.trim() : '';
     }
 
     function renderPostEngagement(postId) {
