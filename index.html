@@ -95,6 +95,12 @@
     .fade-in {
       animation: fadeIn 0.22s ease-in-out;
     }
+    .post-excerpt {
+      display: -webkit-box;
+      -webkit-box-orient: vertical;
+      -webkit-line-clamp: 7;
+      overflow: hidden;
+    }
     @keyframes fadeIn {
       from { opacity: 0; transform: translateY(4px); }
       to { opacity: 1; transform: translateY(0); }
@@ -3025,6 +3031,20 @@ function closeLyricsModal() {
     /**
      * BLOG VIEWS & SIDEBAR
      */
+    function getPostExcerpt(post) {
+      if (post.excerpt && post.excerpt.trim()) return post.excerpt.trim();
+
+      const plainText = String(post.content || '')
+        .replace(/<style[^>]*>[\s\S]*?<\/style>/gi, ' ')
+        .replace(/<script[^>]*>[\s\S]*?<\/script>/gi, ' ')
+        .replace(/<[^>]+>/g, ' ')
+        .replace(/&nbsp;/gi, ' ')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+      return plainText;
+    }
+
     function renderPostEngagement(postId) {
       return `
         <div data-post-engagement="${postId}" hidden class="mt-8 border-y border-stone-200 py-4 ui-font text-sm">
@@ -3086,40 +3106,40 @@ function closeLyricsModal() {
     return;
   }
 
-  // ACTIVE POSTS FEED — SHOWS COMPLETE ARTICLE
+  // ACTIVE POSTS FEED — SHOWS A SHORT PREVIEW WITH READ MORE
   container.innerHTML = filtered.map(post => `
     <article data-post-id="${post.id}" class="bg-white border border-stone-300 shadow-sm rounded-sm overflow-hidden mb-12 fade-in">
-      ${post.featuredImage ? `
-        <div class="w-full h-64 md:h-80 overflow-hidden bg-stone-100">
-          <img src="${post.featuredImage}" alt="${post.title}" class="w-full h-full object-cover" />
-        </div>
-      ` : ''}
-      
-      <div class="p-6 md:p-10">
-        <!-- Metadata -->
-        <div class="ui-font text-[11px] uppercase tracking-wider text-stone-500 mb-2">
-          <span class="text-stone-800 font-semibold">${post.author || 'Gajendra Lowanshi'}</span> • ${formatDisplayDate(post.date)} • ${post.category}
-        </div>
-
-        <!-- Title -->
-        <h1 class="text-2xl md:text-3xl font-serif font-bold text-stone-900 mb-6 leading-tight">
-          ${post.title}
-        </h1>
-
-        <!-- FULL ARTICLE CONTENT -->
-        <div class="article-body text-stone-800 font-serif leading-relaxed text-base space-y-4">
-          ${formatArticleBody(post.content)}
-        </div>
-
-        ${renderPostEngagement(post.id)}
-
-        <!-- Article Footer Tags (If Any) -->
-        ${post.tags && post.tags.length > 0 ? `
-          <div class="mt-8 pt-4 border-t border-stone-200 flex flex-wrap items-center gap-1.5 text-xs ui-font">
-            <span class="text-stone-400 font-bold mr-1"><i class="fa-solid fa-tags"></i></span>
-            ${post.tags.map(t => `<span class="bg-stone-100 text-stone-700 px-2 py-0.5 rounded text-[11px]">#${t}</span>`).join('')}
-          </div>
+      <div class="${post.featuredImage ? 'md:flex' : ''}">
+        ${post.featuredImage ? `
+          <a href="#post/${post.id}" onclick="navigate('post', '${post.id}'); return false;" class="block md:w-72 shrink-0 h-56 md:h-auto overflow-hidden bg-stone-100">
+            <img src="${post.featuredImage}" alt="${post.title}" class="w-full h-full object-cover" />
+          </a>
         ` : ''}
+
+        <div class="p-6 md:p-8 flex-1">
+          <div class="ui-font text-[11px] uppercase tracking-wider text-stone-500 mb-2">
+            <span class="text-stone-800 font-semibold">${post.author || 'Gajendra Lowanshi'}</span>
+            • ${formatDisplayDate(post.date)}
+          </div>
+
+          <h1 class="text-2xl md:text-3xl font-serif font-bold text-stone-900 mb-3 leading-tight">
+            ${post.title}
+          </h1>
+
+          <div class="text-stone-500 ui-font text-xs mb-4">
+            ${post.category}
+          </div>
+
+          <p class="post-excerpt text-stone-700 font-serif leading-relaxed text-base">
+            ${getPostExcerpt(post)}
+          </p>
+
+          <div class="mt-6 flex justify-end">
+            <a href="#post/${post.id}" onclick="navigate('post', '${post.id}'); return false;" class="inline-flex items-center justify-center bg-green-700 hover:bg-green-800 text-white px-5 py-3 rounded-sm text-base font-sans font-semibold transition-colors">
+              Read More
+            </a>
+          </div>
+        </div>
       </div>
     </article>
   `).join('');
