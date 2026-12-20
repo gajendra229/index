@@ -209,7 +209,7 @@
       <div class="hidden md:flex flex-wrap items-center w-full" id="desktopNavLinks">
         <a href="#home" onclick="navigate('home'); return false;" class="nav-link py-3.5 px-3.5 hover:bg-stone-800 hover:text-amber-400 border-r border-stone-800">Home</a>
         <a href="#about" onclick="navigate('about'); return false;" class="nav-link py-3.5 px-3 hover:bg-stone-800 hover:text-amber-400 border-r border-stone-800">About Me</a>
-        <a href="#networking" onclick="navigate('networking'); return false;" class="nav-link py-3.5 px-3 hover:bg-stone-800 hover:text-amber-400 border-r border-stone-800 ">All About Networking</a>
+        <a href="#networking" onclick="navigate('networking'); return false;" class="nav-link py-3.5 px-3 hover:bg-stone-800 hover:text-amber-400 border-r border-stone-800 ">My Cyber World</a>
         <!-- Jagjit Singh Dropdown Menu -->
 <div class="relative wp-drop">
   <a href="#jagjit" onclick="navigate('jagjit'); return false;" class="nav-link flex items-center gap-1 py-3.5 px-3 hover:bg-stone-800 hover:text-amber-400 border-r border-stone-800">
@@ -236,7 +236,7 @@
     <div id="mobileMenu" class="hidden md:hidden bg-stone-900 border-t border-stone-800 px-4 py-3 space-y-2">
       <a href="#home" onclick="navigate('home'); toggleMobileMenu(); return false;" class="block py-2 text-stone-200 border-b border-stone-800">Home</a>
       <a href="#about" onclick="navigate('about'); toggleMobileMenu(); return false;" class="block py-2 text-stone-200 border-b border-stone-800">About Me</a>
-      <a href="#networking" onclick="navigate('networking'); toggleMobileMenu(); return false;" class="block py-2 text-sky-400 border-b border-stone-800 font-semibold">All About Networking</a>
+      <a href="#networking" onclick="navigate('networking'); toggleMobileMenu(); return false;" class="block py-2 text-sky-400 border-b border-stone-800 font-semibold">My Cyber World</a>
       <a href="#jagjit" onclick="navigate('jagjit'); toggleMobileMenu(); return false;" class="block py-2 text-stone-200 border-b border-stone-800">Jagjit Singh</a>
       <a href="#albums" onclick="navigate('albums'); toggleMobileMenu(); return false;" class="block py-2 pl-4 text-stone-300 border-b border-stone-800 text-[11px]">- Jagjit Singh Albums</a>
       <a href="#poetry" onclick="navigate('poetry'); toggleMobileMenu(); return false;" class="block py-2 text-rose-300 border-b border-stone-800">Hindi &amp; Urdu Poetry</a>
@@ -781,7 +781,7 @@ function saveState() {
           break;
 
         case 'networking':
-          bc.innerHTML += ` <span>/</span> <span class="text-sky-900 font-bold">My Security World</span>`;
+          bc.innerHTML += ` <span>/</span> <span class="text-sky-900 font-bold">My Cyber World</span>`;
         renderMySecurityWorldPage();
         break;
 
@@ -3070,6 +3070,22 @@ function closeLyricsModal() {
       `;
     }
 
+    function renderHomeHero() {
+      return `
+        <section class="bg-white border border-stone-300 shadow-sm rounded-sm px-6 py-9 md:px-10 md:py-12 mb-8 fade-in text-center ui-font">
+          <h1 class="font-title text-3xl md:text-5xl font-bold tracking-wide text-stone-900 leading-tight">
+            Securing Tomorrow, Today.
+          </h1>
+          <p class="mt-4 text-sm md:text-base font-semibold uppercase tracking-[0.18em] text-[#9b1c31]">
+            Cybersecurity. AI. Enterprise Risk.
+          </p>
+          <p class="mt-4 max-w-2xl mx-auto font-serif text-base md:text-lg text-stone-600 leading-relaxed">
+            Practical insights from real-world enterprise cybersecurity experience.
+          </p>
+        </section>
+      `;
+    }
+
     function renderBlogFeed(headline = null) {
   const container = document.getElementById('primaryContentArea');
   let filtered = [...posts];
@@ -3090,7 +3106,7 @@ function closeLyricsModal() {
 
   // EMPTY STATE
   if (filtered.length === 0) {
-    container.innerHTML = `
+    container.innerHTML = (activeFilter ? '' : renderHomeHero()) + `
       <div class="bg-white border border-stone-300 rounded-sm p-10 text-center shadow-sm fade-in font-serif">
         <div class="w-16 h-16 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-4 border border-amber-200 text-amber-700 text-2xl">
           <i class="fa-solid fa-pen-nib"></i>
@@ -3108,7 +3124,7 @@ function closeLyricsModal() {
   }
 
   // ACTIVE POSTS FEED — SHOWS A SHORT PREVIEW WITH READ MORE
-  container.innerHTML = filtered.map(post => `
+  container.innerHTML = (activeFilter ? '' : renderHomeHero()) + filtered.map(post => `
     <article data-post-id="${post.id}" class="bg-white border border-stone-300 shadow-sm rounded-sm overflow-hidden mb-12 fade-in">
       <div class="${post.featuredImage ? 'md:flex' : ''}">
         ${post.featuredImage ? `
@@ -3506,7 +3522,7 @@ function renderMySecurityWorldPage() {
           CyberSecurity Expert • 15+ Years Experience
         </span>
         <h1 class="text-3xl md:text-5xl font-bold font-serif text-white leading-tight mb-3">
-          My Security World
+          My Cyber World
         </h1>
         <p class="font-serif italic text-base md:text-xl text-sky-200/90 max-w-3xl">
           From Network Engineering to Cybersecurity Leadership &amp; Vulnerability Management
