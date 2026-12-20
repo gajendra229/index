@@ -1,5 +1,175 @@
 const USER_POSTS = [
   {
+    id: "post-4",
+    slug: "rs-92-54-crore-cyber-fraud-bank-of-maharashtra",
+    title: "₹92.54 Crore Cyber Fraud at Bank of Maharashtra: What Would I Check in My Own Environment?",
+    category: "Cybersecurity & Risk",
+    author: "Gajendra Lowanshi",
+    date: "2026-12-20",
+    excerpt: "A major cyber fraud involving Bank of Maharashtra has highlighted the importance of validating whether security controls work when they are needed.",
+    tags: [
+      "Cybersecurity",
+      "Banking Security",
+      "Cyber Fraud",
+      "MFA",
+      "Maker-Checker",
+      "Risk Management",
+      "Vulnerability Management",
+      "SOC"
+    ],
+    featuredImage: "",
+    content: `
+<p><strong>Another day, another reminder that cybersecurity is not just about implementing security tools. It is about ensuring that the controls actually work when they are needed.</strong></p>
+
+<p>A major cyber fraud involving Bank of Maharashtra has come to light, with approximately ₹92.54 crore allegedly siphoned off from institutional accounts between 14 and 17 December 2026.</p>
+
+<p>The affected accounts reportedly included those linked to BCCI, Maharashtra Rural Road Development Agency and a private company.</p>
+
+<p>According to media reports, the attackers allegedly exploited weaknesses in the bank's corporate payment platform, MahaPay. Investigators are examining the compromise of the OTP and maker-checker controls.</p>
+
+<p>One important update: BCCI has confirmed that the bank reversed the entire ₹3.92 crore debited from its account, resulting in no financial loss to the board.</p>
+
+<p>Pune Cyber Police are investigating the incident.</p>
+
+<h2>What caught my attention?</h2>
+
+<p>For me, the biggest concern is not just the amount involved. It is the reported compromise of controls that are supposed to protect sensitive financial transactions.</p>
+
+<p>We implement MFA, OTP, maker-checker approvals, firewalls, PAM and monitoring solutions to protect critical systems. But what happens when the security mechanisms themselves are compromised?</p>
+
+<p>This is where I believe organisations need to look beyond simply having security controls in place. We need to validate their effectiveness.</p>
+
+<h2>What could organisations have done differently?</h2>
+
+<p>Without jumping to conclusions before the investigation is complete, these are the areas I would examine:</p>
+
+<h3>1. Application and Vulnerability Management</h3>
+<ul>
+  <li>Regular vulnerability assessments of critical payment applications.</li>
+  <li>Timely remediation of critical and exploitable vulnerabilities.</li>
+  <li>Secure configuration and hardening of payment servers.</li>
+  <li>Regular penetration testing and application security assessments.</li>
+  <li>Continuous monitoring of internet-facing assets.</li>
+</ul>
+
+<h3>2. Identity and Access Management</h3>
+<ul>
+  <li>Strong MFA for privileged and sensitive access.</li>
+  <li>PAM implementation for administrative accounts.</li>
+  <li>Regular review of service accounts and excessive privileges.</li>
+  <li>Monitoring unusual authentication and privilege escalation activities.</li>
+</ul>
+
+<h3>3. Network Security</h3>
+<ul>
+  <li>Proper network segmentation between application, database and other critical systems.</li>
+  <li>Restricting administrative access to authorised networks.</li>
+  <li>Regular firewall rule reviews.</li>
+  <li>Monitoring unexpected outbound connections and unusual traffic patterns.</li>
+</ul>
+
+<h3>4. Transaction Security</h3>
+<ul>
+  <li>Independent maker-checker verification.</li>
+  <li>Additional risk-based verification for high-value transactions.</li>
+  <li>Transaction limits and velocity monitoring.</li>
+  <li>Alerts for unusual beneficiary additions and payment patterns.</li>
+  <li>Immediate escalation of suspicious transactions.</li>
+</ul>
+
+<h3>5. SOC and Security Monitoring</h3>
+<ul>
+  <li>Centralised logging of application, authentication and database activities.</li>
+  <li>SIEM use cases for suspicious payment activity.</li>
+  <li>Monitoring repeated failed authentication attempts.</li>
+  <li>Detection of unusual API calls and privileged account behaviour.</li>
+  <li>Defined escalation and incident response procedures.</li>
+</ul>
+
+<h2>What would I personally check in my environment?</h2>
+
+<p>This is where I would start my assessment.</p>
+
+<p>If a similar incident happened in the banking or financial environment I manage, I would not simply ask my team whether the firewall or EDR is working.</p>
+
+<p>I would bring together the Vulnerability Management, Network Security, Infrastructure, Application Security and SOC teams.</p>
+
+<p>Here is my practical checklist:</p>
+
+<h3>Vulnerability Management</h3>
+<ul>
+  <li>Are all critical payment servers and applications covered in our vulnerability management process?</li>
+  <li>Are internet-facing assets identified and assessed?</li>
+  <li>Are critical vulnerabilities being remediated within defined SLAs?</li>
+  <li>Are we tracking exceptions and overdue remediation?</li>
+</ul>
+
+<h3>Network Security</h3>
+<ul>
+  <li>Are firewall rules reviewed periodically?</li>
+  <li>Are unnecessary ports and services exposed?</li>
+  <li>Is access to critical payment servers restricted?</li>
+  <li>Is network segmentation properly implemented?</li>
+</ul>
+
+<h3>Identity and PAM</h3>
+<ul>
+  <li>Do all privileged accounts have MFA?</li>
+  <li>Are shared and dormant accounts identified?</li>
+  <li>Are service accounts regularly reviewed?</li>
+  <li>Are privileged activities logged and monitored?</li>
+</ul>
+
+<h3>Endpoint and Server Security</h3>
+<ul>
+  <li>Do all critical servers have EDR coverage?</li>
+  <li>Are security agents healthy and reporting?</li>
+  <li>Are suspicious processes and activities detected?</li>
+  <li>Are critical server security configurations reviewed?</li>
+</ul>
+
+<h3>SOC and Monitoring</h3>
+<ul>
+  <li>Are we monitoring unusual authentication and payment activities?</li>
+  <li>Do we have alerts for suspicious administrative activities?</li>
+  <li>Are application and database logs integrated with SIEM?</li>
+  <li>Can the SOC identify and escalate suspicious transactions quickly?</li>
+</ul>
+
+<h3>Governance and Risk</h3>
+<ul>
+  <li>Are critical business applications included in security assessments?</li>
+  <li>Are open security findings tracked until closure?</li>
+  <li>Are accepted risks formally documented?</li>
+  <li>Are business-critical security controls periodically tested?</li>
+</ul>
+
+<p>One question I would particularly ask my teams:</p>
+
+<p><strong>If an attacker compromises a critical payment application today, how quickly will we know, and what controls will stop the next unauthorised transaction?</strong></p>
+
+<p>Having a security control is not the same as proving that it is effective.</p>
+
+<h2>My key takeaway for Cybersecurity Leaders</h2>
+
+<p>This incident reinforces something I strongly believe: Cybersecurity should move from a tool-based approach to a risk-based approach.</p>
+
+<p>Having a vulnerability management solution does not mean our critical vulnerabilities are under control.</p>
+
+<p>Having MFA does not mean privileged access is secure.</p>
+
+<p>Having a SIEM does not mean suspicious activity will always be detected.</p>
+
+<p>And having a firewall does not mean our critical applications are protected from every attack.</p>
+
+<p>We need to continuously validate our security posture, identify gaps, prioritise risks and ensure that preventive and detective controls work together.</p>
+
+<p><strong>My view: Every major cyberattack should trigger a simple exercise in our own organisation – identify the similar exposure, validate the existing controls and close the gaps before we become the next headline.</strong></p>
+
+<p>Because the best time to test our security controls is before an incident, not after it.</p>
+`
+  },
+  {
     id: "post-1",
     slug: "how-i-see-cybersecurity-as-a-family",
     title: "How I See Cybersecurity as a Family 😂",
