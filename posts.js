@@ -1,5 +1,49 @@
 const USER_POSTS = [
   {
+    id: "post-6",
+    slug: "har-raat-teri-yaad-aati-hai",
+    title: "हर रात तेरी याद आती है...",
+    category: "Shayari",
+    author: "Gajendra Lowanshi",
+    date: "2026-12-26",
+    excerpt: "हर शाम तेरे इंतज़ार में ढल जाती है, हर सुबह तेरी कमी का एहसास दिला जाती है...",
+    tags: [
+      "SadShayari",
+      "HindiPoetry",
+      "AdhuriMohabbat",
+      "HeartTouchingShayari",
+      "Memories",
+      "Waiting"
+    ],
+    featuredImage: "",
+    content: `
+<p><strong>हर रात तेरी याद आती है...</strong></p>
+
+<p>हर शाम तेरे इंतज़ार में ढल जाती है,<br>
+हर सुबह तेरी कमी का एहसास दिला जाती है...</p>
+
+<p>यह शायरी उन लोगों के लिए है,<br>
+जो आज भी किसी को दिल में बसाए रखते हैं।<br>
+जो किसी का इंतज़ार चुपचाप करते हैं,<br>
+और अपने अधूरे प्यार की कहानी<br>
+आज भी सीने में सँभाले रखते हैं।</p>
+
+<p>क्योंकि कभी-कभी लोग हमारी ज़िंदगी से चले जाते हैं,<br>
+लेकिन उनकी यादें कभी हमारा साथ नहीं छोड़तीं। 🥀</p>
+
+<p>🎬 <strong>Watch the full Shayari on YouTube:</strong><br>
+<a href="https://youtube.com/shorts/U5iczxZc2es" target="_blank" rel="noopener noreferrer">https://youtube.com/shorts/U5iczxZc2es</a></p>
+
+<p>अगर ये अल्फ़ाज़ आपके दिल को छू जाएँ,<br>
+तो लाइक करें, कमेंट करें और शेयर करें।</p>
+
+<p>कुछ कहानियों का अंत कभी नहीं होता...<br>
+वो बस याद बन जाती हैं। 🕊️</p>
+
+<p>#SadShayari #HindiPoetry #AdhuriMohabbat #HeartTouchingShayari</p>
+`
+  },
+  {
     id: "post-5",
     slug: "from-ai-weddings-to-ai-cheating-autonomous-agent-security",
     title: "From AI Weddings to AI Cheating: Are We Ready for Autonomous Agents?",
