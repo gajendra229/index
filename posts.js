@@ -1,6 +1,6 @@
 const USER_POSTS = [
   {
-    id: "post-6",
+    id: "post-7",
     slug: "har-raat-teri-yaad-aati-hai",
     title: "हर रात तेरी याद आती है...",
     category: "Shayari",

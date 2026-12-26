@@ -3164,10 +3164,6 @@ function closeLyricsModal() {
     }
 
  function renderSingleArticle(id) {
-  if (id === 'post-6') {
-    renderSaiBabaCompletePage();
-    return;
-  }
   // Finds the post by matching ID safely
   const post = posts.find(p => String(p.id) === String(id)) || posts[0];
   const container = document.getElementById('primaryContentArea');
