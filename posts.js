@@ -1,5 +1,116 @@
 const USER_POSTS = [
   {
+    id: "post-8",
+    slug: "valid-login-unusual-banking-transactions",
+    title: "The Login Was Valid. The Transaction Wasn't. Are Banking Security Controls Ready?",
+    category: "Cybersecurity & Banking",
+    author: "Gajendra Lowanshi",
+    date: "2026-12-27",
+    excerpt: "A successful login is not proof of legitimate behaviour. Banks need to detect suspicious activity inside trusted sessions and protect the transactions that matter.",
+    tags: [
+      "Cybersecurity",
+      "Banking Security",
+      "Fraud Detection",
+      "Identity Security",
+      "Transaction Monitoring",
+      "API Security",
+      "Cloud Security",
+      "Incident Response"
+    ],
+    featuredImage: "",
+    content: `
+<p><strong>The next big cybersecurity challenge for banks may not be stopping unauthorised logins. It may be identifying what happens after someone gets access.</strong></p>
+
+<p>Imagine someone logs in to a banking application using valid credentials. Authentication succeeds. The device appears familiar, the session is active, and there is no obvious failed-login alert.</p>
+
+<p>But then new beneficiaries are added, transactions are initiated, and account details are accessed in ways that do not match the customer's normal behaviour.</p>
+
+<p><strong>Would our security controls detect the threat, or simply record a successful login?</strong></p>
+
+<p>This is the question I keep coming back to while following recent cybersecurity developments in India's banking sector.</p>
+
+<h2>Multiple incidents. One important lesson.</h2>
+
+<p>Recent reports have highlighted cybersecurity incidents involving several Indian banks.</p>
+
+<p>Bank of India reported a cyber incident involving its Universal Application transaction flow, with some customer credentials suspected to have been compromised. The bank temporarily suspended fund transfers and beneficiary additions across certain banking channels.</p>
+
+<p>CSB Bank also reported suspected cyber-related unauthorised transactions in some customer accounts and temporarily suspended certain digital services.</p>
+
+<p>Other recent incidents have involved suspicious cloud activity, bot-driven traffic disruption, and unauthorised fund transfers.</p>
+
+<p>These incidents are not known to be connected, and their causes and impacts differ. Together, however, they highlight how many parts of a banking environment can become security pressure points.</p>
+
+<h2>Authentication is not the same as trust</h2>
+
+<p>Organisations have invested heavily in identity and access management. Multi-factor authentication, privileged access management, endpoint security, network segmentation, and monitoring are all important controls.</p>
+
+<p>But we need to look beyond the login event. A valid identity does not automatically make every action legitimate.</p>
+
+<p>Consider a few scenarios:</p>
+
+<ul>
+  <li>A compromised user account initiates an unusual transaction.</li>
+  <li>A valid API token is used outside its intended purpose.</li>
+  <li>A trusted application starts communicating with an unexpected service.</li>
+  <li>A legitimate session performs actions that do not match the customer's normal behaviour.</li>
+  <li>A service account accesses resources beyond its business requirement.</li>
+</ul>
+
+<p>In each case, traditional access controls may see a valid identity. The risk becomes visible only when we understand the context of the activity.</p>
+
+<h2>What should cybersecurity teams be looking at?</h2>
+
+<p>From a security leadership perspective, I would focus on six areas.</p>
+
+<h3>1. Identity is only the starting point</h3>
+<p>MFA is essential, but it should not be the final security decision. Consider device posture, session behaviour, location changes, risk signals, and unusual access patterns.</p>
+
+<h3>2. Monitor transactions, not just authentication</h3>
+<p>Security monitoring should understand what happens after login. Unusual beneficiary additions, changes in transaction patterns, abnormal API calls, and suspicious account activity should feed into risk detection.</p>
+
+<h3>3. Protect API and application identities</h3>
+<p>Modern banking depends on APIs, integrations, mobile applications, and service accounts. Every token and service identity needs a clear owner, limited permissions, expiry controls, and continuous monitoring.</p>
+
+<h3>4. Treat cloud and third-party environments as part of your security perimeter</h3>
+<p>A bank's security boundary does not end at its own data centre. Cloud platforms, vendors, development environments, support tools, and external integrations can all influence the security of critical services.</p>
+
+<h3>5. Connect vulnerability management with business risk</h3>
+<p>A vulnerability on an internet-facing banking application is not equivalent to one on an isolated test system. Prioritisation should consider exploitability, exposure, business criticality, and the sensitivity of the data or transaction process.</p>
+
+<h3>6. Prepare for controlled service suspension</h3>
+<p>Sometimes temporarily disabling a high-risk feature is the right security decision. Organisations should have tested playbooks for suspending transactions, disabling integrations, revoking credentials, and restoring services safely.</p>
+
+<p>Availability matters. So does preventing unauthorised activity.</p>
+
+<h2>AI is changing the speed of attacks</h2>
+
+<p>There is growing concern that cybercriminals can use AI to automate reconnaissance, identify weaknesses, generate convincing phishing attempts, and scale their operations.</p>
+
+<p>That does not mean every recent banking incident was AI-driven. There is no basis to assume that these separate incidents share the same cause.</p>
+
+<p>But the direction is clear: defenders cannot depend on slow, manual investigation for every suspicious event. Detection, correlation, and response need to become faster.</p>
+
+<p>AI-assisted security operations can help, but only when supported by good data, clear permissions, human oversight, and tested response processes.</p>
+
+<h2>My biggest takeaway</h2>
+
+<p>I do not think the next generation of banking security will be measured only by how many attacks we block.</p>
+
+<p><strong>It should also be measured by how well we recognise suspicious activity inside apparently trusted sessions.</strong></p>
+
+<p>A successful login is an authentication result. It is not a guarantee of legitimate behaviour.</p>
+
+<p>As cybersecurity professionals, we need to move from asking, “Who accessed the system?” to asking, “What did they do after getting access, was it expected, and should we have allowed it?”</p>
+
+<p>In digital banking, protecting the login is important. Protecting the transaction is what ultimately protects customer trust.</p>
+
+<p><strong>The identity may be valid. The activity still needs to earn our trust.</strong></p>
+
+<p>#CyberSecurity #BankingSecurity #FraudDetection #IdentitySecurity #TransactionMonitoring #APISecurity #CloudSecurity #IncidentResponse</p>
+`
+  },
+  {
     id: "post-7",
     slug: "har-raat-teri-yaad-aati-hai",
     title: "हर रात तेरी याद आती है...",
