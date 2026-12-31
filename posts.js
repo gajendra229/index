@@ -1,5 +1,137 @@
 const USER_POSTS = [
   {
+    id: "post-9",
+    slug: "icici-bank-imobile-outage-ddos-alert-digital-banking-resilience",
+    title: "ICICI Bank iMobile Outage: DDoS Alert, Digital Banking Resilience and What Cybersecurity Teams Should Learn",
+    category: "Cybersecurity & Banking",
+    author: "Gajendra Lowanshi",
+    date: "2026-12-31",
+    excerpt: "A DDoS alert may indicate a traffic-control event rather than a confirmed cyberattack. The ICICI iMobile disruption highlights the importance of availability, incident response and digital banking resilience.",
+    tags: [
+      "Cybersecurity",
+      "Digital Banking",
+      "DDoS",
+      "Network Security",
+      "WAF",
+      "API Security",
+      "Incident Response",
+      "Business Continuity"
+    ],
+    featuredImage: "",
+    content: `
+<p><strong>Digital banking has become part of our everyday lives. We depend on mobile banking applications to transfer money, check balances, pay bills and manage our finances.</strong></p>
+
+<p>But what happens when a banking application suddenly stops working?</p>
+
+<p>On <strong>31 December 2026</strong>, ICICI Bank customers reported difficulties accessing the iMobile application and internet banking services. Some users encountered an error message stating:</p>
+
+<blockquote>"DDoS Attack Detected from Requestor."</blockquote>
+
+<p>This incident raises an important question: <strong>How resilient are our banking systems against cyber threats and service disruptions?</strong></p>
+
+<h2>What happened?</h2>
+
+<p>Customers reported login failures and difficulties accessing banking services. Some users experienced:</p>
+
+<ul>
+  <li>Mobile banking login failures</li>
+  <li>Problems checking account balances</li>
+  <li>Online transaction difficulties</li>
+  <li>DDoS-related error messages</li>
+</ul>
+
+<p>However, the appearance of a DDoS error message does not establish that a successful cyberattack occurred. The actual cause of the disruption remains unconfirmed.</p>
+
+<h2>Understanding the DDoS threat</h2>
+
+<p>A <strong>Distributed Denial of Service (DDoS)</strong> attack attempts to overwhelm an online service with excessive traffic, making it difficult for legitimate users to access it.</p>
+
+<p>For a banking environment, this could affect:</p>
+
+<ul>
+  <li>Mobile banking availability</li>
+  <li>Internet banking access</li>
+  <li>Payment services</li>
+  <li>Customer support channels</li>
+  <li>API availability</li>
+</ul>
+
+<p>A DDoS attack primarily targets availability. It does not automatically mean customer accounts or banking credentials have been compromised.</p>
+
+<h2>What should cybersecurity teams investigate?</h2>
+
+<p>From a cybersecurity perspective, I would focus on the following areas:</p>
+
+<h3>1. DDoS protection</h3>
+
+<ul>
+  <li>Are appropriate network and application-layer protections implemented?</li>
+  <li>Are traffic anomalies detected in real time?</li>
+  <li>Are rate-limiting and traffic-filtering policies effective?</li>
+</ul>
+
+<h3>2. Web Application Firewall (WAF)</h3>
+
+<ul>
+  <li>Are WAF rules properly configured?</li>
+  <li>Are suspicious requests blocked without affecting legitimate customers?</li>
+  <li>Are false-positive events monitored?</li>
+</ul>
+
+<h3>3. API security</h3>
+
+<ul>
+  <li>Are banking APIs protected by authentication and authorization controls?</li>
+  <li>Is API rate limiting implemented?</li>
+  <li>Are unusual transaction patterns monitored?</li>
+</ul>
+
+<h3>4. Monitoring and incident response</h3>
+
+<ul>
+  <li>Are SIEM alerts configured for unusual traffic spikes?</li>
+  <li>Is there a documented incident response procedure?</li>
+  <li>Can the security operations team quickly distinguish an attack from a technical failure?</li>
+</ul>
+
+<h3>5. Business continuity</h3>
+
+<ul>
+  <li>Are redundant systems available?</li>
+  <li>Are disaster recovery procedures tested?</li>
+  <li>Can critical banking services continue during an outage?</li>
+</ul>
+
+<h2>What can customers do?</h2>
+
+<p>Customers should:</p>
+
+<ul>
+  <li>Avoid repeatedly attempting failed transactions</li>
+  <li>Verify transaction status before initiating another payment</li>
+  <li>Never share OTPs, PINs or passwords</li>
+  <li>Use official banking channels to check service status</li>
+  <li>Report suspicious transactions immediately</li>
+</ul>
+
+<h2>My cybersecurity takeaway</h2>
+
+<p>One thing this incident reminds me of is that cybersecurity is not only about preventing hackers from accessing systems.</p>
+
+<p>It is equally about maintaining availability, protecting customer trust and ensuring business continuity.</p>
+
+<p>A banking platform can have strong authentication and encryption, but if its services become unavailable, customers still experience a serious business impact.</p>
+
+<p>In my view, organisations should continuously test their DDoS resilience, API security, incident response capabilities and third-party dependencies.</p>
+
+<p><strong>Security is not just about keeping attackers out. It is also about keeping critical services running when something goes wrong.</strong></p>
+
+<p><em>Disclaimer: This article discusses publicly reported service disruptions and cybersecurity considerations. It does not claim that ICICI Bank suffered a confirmed successful cyberattack or customer data breach.</em></p>
+
+<p>#Cybersecurity #DigitalBanking #DDoS #NetworkSecurity #WAF #APISecurity #IncidentResponse #BusinessContinuity</p>
+`
+  },
+  {
     id: "post-8",
     slug: "valid-login-unusual-banking-transactions",
     title: "The Login Was Valid. The Transaction Wasn't. Are Banking Security Controls Ready?",
